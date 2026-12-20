@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sayangg! 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #ed8eae;
+  --dark: #a94e72;
+  --light: #fff2f6;
+  --cream: #fffaf5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+section {
+  padding: 75px 20px;
+  text-align: center;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 6vw, 38px);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #bd8198;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: #df7198;
+}
+
+/* INTRO */
+
+#intro {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(circle at 15% 15%, #ffffff 0 3px, transparent 4px),
+    linear-gradient(140deg,#ffe1ec,#fff4f7,#ffd8e7);
+  position: relative;
+}
+
+.intro-tag {
+  background: #ffffffb8;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+#intro h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 12vw, 90px);
+  color: #db7097;
+  text-align: center;
+  font-weight: normal;
+}
+
+#intro p {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.main-btn {
+  background: #df7b9e;
+  color: white;
+  padding: 15px 28px;
+  border-radius: 40px;
+  margin-top: 30px;
+  box-shadow: 0 7px 20px #dc8ba755;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+  background: #ce648c;
+}
+
+/* DECORATIONS */
+
+.floating {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  z-index: 20;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* COUNTDOWN */
+
+.date-box {
+  background: white;
+  max-width: 460px;
+  margin: auto;
+  border-radius: 25px;
+  padding: 28px 15px;
+  box-shadow: 0 8px 30px #e7abc322;
+}
+
+.date {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: #dc7197;
+}
+
+/* CAKE */
+
+.cake-area {
+  background: #fff9fb;
+}
+
+.cake {
+  position: relative;
+  width: 190px;
+  height: 175px;
+  margin: 45px auto 20px;
+}
+
+.layer {
+  position: absolute;
+  height: 55px;
+  border-radius: 12px 12px 8px 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: inset 0 -7px #d66b91;
+}
+
+.layer.one {
+  width: 180px;
+  bottom: 0;
+  background: #f6a5be;
+}
+
+.layer.two {
+  width: 145px;
+  bottom: 52px;
+  background: #ffc4d6;
+  box-shadow: inset 0 -7px #e88eae;
+}
+
+.layer.three {
+  width: 105px;
+  bottom: 104px;
+  height: 38px;
+  background: #ffe0e9;
+  box-shadow: inset 0 -5px #f3a5be;
+}
+
+.candle {
+  position: absolute;
+  bottom: 140px;
+  left: 50%;
+  width: 9px;
+  height: 35px;
+  background: repeating-linear-gradient(
+    45deg, white, white 5px, #ec8cad 5px, #ec8cad 10px
+  );
+  transform: translateX(-50%);
+}
+
+.flame {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  width: 10px;
+  height: 16px;
+  border-radius: 50% 50% 40% 40%;
+  background: #ffbd52;
+  box-shadow: 0 0 15px #ffbd52;
+  animation: flicker .7s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scale(.85) rotate(-5deg); }
+  to { transform: scale(1.15) rotate(5deg); }
+}
+
+.flame.off { display: none; }
+
+.cake-note {
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* GALLERY */
+
+.gallery {
+  max-width: 650px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+
+.polaroid {
+  background: white;
+  padding: 9px 9px 18px;
+  border-radius: 9px;
+  box-shadow: 0 7px 18px #c98ba133;
+  transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #f9dce7;
+  border-radius: 5px;
+}
+
+.polaroid p {
+  margin-top: 12px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 23px;
+  color: #d66d94;
+}
+
+/* MUSIC */
+
+.music-section {
+  background: linear-gradient(140deg,#ffe5ed,#fff7fa);
+}
+
+.music-card {
+  max-width: 400px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #dca6bb33;
+}
+
+.disc {
+  font-size: 60px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.playing {
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.music-card button,
+.action-btn {
+  background: #e77fa3;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 24px;
+  margin-top: 20px;
+}
+
+/* LETTER */
+
+.letter-section {
+  background: #fff9fb;
+}
+
+.letter-card {
+  max-width: 540px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px #dfabc233;
+}
+
+.envelope {
+  font-size: 85px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.envelope:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+#letter {
+  display: none;
+  margin-top: 25px;
+  background: #fff3f7;
+  padding: 23px;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+#letter h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 35px;
+  color: #d66d94;
+  margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #f8ccdc;
+  text-align: center;
+  padding: 45px 20px;
+  line-height: 2;
+}
+
+footer h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 40px;
+  color: #bd547d;
+}
+
+footer p { font-size: 12px; }
+
+@media(max-width:450px) {
+  section { padding: 60px 16px; }
+  .polaroid img { height: 145px; }
+  .letter-card { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-tag">A SPECIAL DAY FOR SOMEONE SPECIAL ♡</div>
+
+  <h1>Happy Birthday</h1>
+  <h1 style="font-size:65px;">Sayangg!</h1>
+
+  <p>
+    Today is all about you.<br>
+    I made something special just for you. 🎀
+  </p>
+
+  <button class="main-btn" onclick="startSurprise()">
+    Open Your Surprise 💗
+  </button>
+
+  <p style="font-size:11px;margin-top:25px;">
+    December 21, 2026
+  </p>
+</section>
+
+<!-- BIRTHDAY MESSAGE -->
+<section>
+  <h2>It's Your Special Day! 🌷</h2>
+  <p class="subtitle">
+    Hari ini adalah hari yang spesial,<br>
+    karena seseorang yang begitu berharga sedang bertambah usia.
+  </p>
+
+  <div class="date-box">
+    <div style="font-size:35px;">🎀</div>
+    <div class="date">21 December 2026</div>
+    <p style="font-size:13px;margin-top:10px;">
+      A new chapter of your beautiful life begins.
+    </p>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section class="cake-area">
+  <h2>Make A Wish! 🎂</h2>
+  <p class="subtitle">
+    Tutup mata sebentar, buat harapan terbaikmu.
+  </p>
+
+  <div class="cake">
+    <div class="layer one"></div>
+    <div class="layer two"></div>
+    <div class="layer three"></div>
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+
+  <button class="action-btn" onclick="blowCandle()" id="blowButton">
+    Tiup Lilinnya! 🕯️
+  </button>
+
+  <p class="cake-note" id="cakeNote">
+    Semoga semua doa baikmu menjadi kenyataan. 💗
+  </p>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <h2>Little Memories 📸</h2>
+  <p class="subtitle">
+    A little collection of beautiful moments.
+  </p>
+
+  <div class="gallery">
+    <div class="polaroid">
+      <img src="images/foto1.jpg" alt="Memory 1">
+      <p>My favorite moment ♡</p>
+    </div>
+
+    <div class="polaroid">
+      <img src="images/foto2.jpg" alt="Memory 2">
+      <p>Sweet memories ♡</p>
+    </div>
+
+    <div class="polaroid">
+      <img src="images/foto3.jpg" alt="Memory 3">
+      <p>Little happiness ♡</p>
+    </div>
+
+    <div class="polaroid">
+      <img src="images/foto4.jpg" alt="Memory 4">
+      <p>Forever treasured ♡</p>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="music-section">
+  <h2>A Song For You 🎧</h2>
+  <p class="subtitle">
+    Let this little song accompany your special day.
+  </p>
+
+  <div class="music-card">
+    <span class="disc" id="disc">💿</span>
+    <h3>Our Special Song</h3>
+    <p style="font-size:12px;margin-top:8px;">
+      A little melody, with lots of love.
+    </p>
+
+    <audio id="music" loop>
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <button onclick="toggleMusic()" id="musicBtn">
+      ▶ Play Music
+    </button>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section">
+  <h2>A Letter For You 💌</h2>
+  <p class="subtitle">
+    Ada sesuatu yang ingin disampaikan seseorang untukmu.
+  </p>
+
+  <div class="letter-card">
+    <div class="envelope" onclick="openLetter()">💌</div>
+
+    <p>Tap amplop ini untuk membaca suratnya.</p>
+
+    <button class="action-btn" onclick="openLetter()">
+      Open My Letter ♡
+    </button>
+
+    <div id="letter">
+      <h3>Dear Sayangg,</h3>
+
+Haii, happy birthday yaa, sayangg! ❤️
+
+Selamat bertambah usia untuk seseorang yang begitu spesial. Hari ini bukan cuma tentang bertambahnya umur, tetapi juga tentang semua perjalanan, pengalaman, dan hal-hal indah yang sudah kamu lewati sampai bisa berada di titik ini.
+
+Pertama-tama, aku mau berterima kasih karena kamu sudah bertahan sejauh ini. Terima kasih sudah menjadi dirimu sendiri, dengan segala kelebihan, kekurangan, cerita, dan hal-hal kecil yang mungkin bahkan tidak kamu sadari betapa berharganya itu.
+
+Di hari spesialmu ini, aku berharap semoga kamu selalu diberikan kesehatan, kebahagiaan, umur yang panjang, rezeki yang lancar, dan segala kemudahan dalam setiap langkahmu.
+
+Semoga semua impian yang selama ini kamu simpan satu per satu bisa terwujud. Kalau ada hal yang sedang kamu perjuangkan, semoga hasil terbaik segera datang menghampirimu. Kalau suatu hari keadaan terasa tidak mudah, semoga kamu selalu punya kekuatan untuk melewatinya.
+
+Aku juga berharap kamu tidak pernah kehilangan alasan untuk tersenyum. Jangan terlalu keras sama diri sendiri, yaa. Kamu juga pantas mendapatkan istirahat, ketenangan, dan banyak hal baik.
+
+Semoga di umur yang baru ini kamu bisa menjadi pribadi yang semakin dewasa, semakin kuat, semakin bijaksana, dan semakin dekat dengan semua cita-citamu.
+
+Dan satu hal lagi...
+
+Semoga kamu selalu dikelilingi orang-orang yang tulus menyayangimu. Orang-orang yang menghargai keberadaanmu, mendukung langkahmu, dan membuatmu merasa bahwa kamu tidak pernah sendirian.
+
+Aku mungkin tidak bisa memberikan hadiah yang paling mewah atau paling sempurna. Tapi aku berharap website kecil ini bisa menjadi salah satu hal sederhana yang membuat hari ulang tahunmu terasa lebih berkesan.
+
+Sekali lagi, happy birthday, sayangg!
+
+Please stay happy, stay healthy, and never stop being the wonderful person you are.
+
+You deserve every beautiful thing in this world.
+
+With all the love,
+Someone who secretly made this for you. 💗
+
+    </div>
+  </div>
+</section>
+
+<!-- ENDING -->
+<footer>
+  <h2>Once Again, Happy Birthday!</h2>
+  <p>May your days always be filled with love and happiness.</p>
+  <p style="font-size:25px;margin-top:15px;">🎀 💗 🌷</p>
+  <p style="margin-top:15px;">From someone who cares about you. ♡</p>
+</footer>
+
+<script>
+
+// START SURPRISE
+function startSurprise() {
+  document.getElementById("intro").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  setTimeout(() => {
+    document.querySelectorAll("section")[1].scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 500);
+
+  for(let i=0;i<20;i++) {
+    setTimeout(createHeart, i*100);
+  }
+}
+
+// FLOATING HEARTS
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+
+  const symbols = ["💗","💕","💖","🌸","♡"];
+  heart.innerHTML = symbols[
+    Math.floor(Math.random()*symbols.length)
+  ];
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15+Math.random()*20)+"px";
+  heart.style.animationDuration = (4+Math.random()*4)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),8000);
+}
+
+setInterval(createHeart,900);
+
+// BLOW CANDLE
+function blowCandle() {
+  const flame = document.getElementById("flame");
+  const note = document.getElementById("cakeNote");
+  const button = document.getElementById("blowButton");
+
+  if(flame.classList.contains("off")) {
+    return;
+  }
+
+  flame.classList.add("off");
+
+  note.innerHTML =
+    "YAYYY! 🎉 Semoga semua harapan baikmu terkabul, Sayangg! 💗";
+
+  button.innerHTML = "Wish Made! ❤️";
+
+  for(let i=0;i<35;i++) {
+    setTimeout(createHeart,i*80);
+  }
+}
+
+// MUSIC
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const disc = document.getElementById("disc");
+
+function toggleMusic() {
+  if(music.paused) {
+    music.play().then(()=>{
+      musicBtn.innerHTML = "❚❚ Pause Music";
+      disc.classList.add("playing");
+    }).catch(()=>{
+      alert("Tambahkan file music.mp3 ke repository terlebih dahulu!");
+    });
+  } else {
+    music.pause();
+    musicBtn.innerHTML = "▶ Play Music";
+    disc.classList.remove("playing");
+  }
+}
+
+// LETTER
+function openLetter() {
+  const letter = document.getElementById("letter");
+
+  if(letter.style.display === "block") {
+    letter.style.display = "none";
+  } else {
+    letter.style.display = "block";
+  }
+}
+
+</script>
+</body>
+</html>
